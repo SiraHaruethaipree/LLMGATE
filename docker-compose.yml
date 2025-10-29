@@ -1,0 +1,26 @@
+# docker-compose.yml
+
+version: "3.8" 
+services:
+  # Renamed service for clarity
+  api_server:
+    # Build context is the current directory (where the docker-compose file is)
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Map host port 8000 to container port 8000
+    ports:
+      - "8000:8000"
+      
+    # Mount the current directory into the container. 
+    # This allows you to edit files on your host and have them reflected in the container.
+    # Ensure your GGUF model path is correct relative to this mount point.
+    volumes:
+      - ".:/opt/project"
+      
+    # Keeps the container running and allows interactive access (useful for debugging)
+    tty: true 
+    
+    # Restart the container if it fails or stops
+    restart: always
